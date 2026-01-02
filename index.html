@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Flow - Interactive ADHD Workbook for Students | StudentMind</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #EFECE6;
+            color: #503724;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 6rem 0;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: -5%;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(140, 116, 103, 0.15), rgba(222, 216, 205, 0.15));
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -10%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(222, 216, 205, 0.2), rgba(140, 116, 103, 0.1));
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(135deg, #8C7467, #9d8475);
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            width: fit-content;
+            box-shadow: 0 4px 12px rgba(140, 116, 103, 0.2);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #503724;
+            line-height: 1.2;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: #503724;
+            opacity: 0.85;
+            line-height: 1.6;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .checkmark {
+            width: 24px;
+            height: 24px;
+            background: #8C7467;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #8C7467, #9d8475);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 1rem;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.125rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(140, 116, 103, 0.3);
+            border: none;
+            cursor: pointer;
+            width: fit-content;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(140, 116, 103, 0.4);
+        }
+
+        .hero-image {
+            width: 100%;
+            height: auto;
+            border-radius: 2rem;
+            box-shadow: 0 20px 60px rgba(80, 55, 36, 0.15);
+        }
+
+        /* Featured Product Section */
+        .featured-product {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .product-image-wrapper {
+            position: relative;
+        }
+
+        .product-image {
+            width: 100%;
+            height: auto;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 60px rgba(80, 55, 36, 0.12);
+        }
+
+        .product-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 2rem;
+            color: #503724;
+            font-weight: 800;
+        }
+
+        .price-tag {
+            font-size: 2.5rem;
+            color: #8C7467;
+            font-weight: 800;
+        }
+
+        .trust-badges {
+            display: flex;
+            gap: 2rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: #503724;
+        }
+
+        .trust-icon {
+            font-size: 1.5rem;
+        }
+
+        .benefit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .benefit-check {
+            color: #4CAF50;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        /* Benefits Grid */
+        .benefits-section {
+            padding: 6rem 0;
+            background: #EFECE6;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #503724;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: #503724;
+            opacity: 0.75;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(80, 55, 36, 0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(80, 55, 36, 0.12);
+        }
+
+        .benefit-emoji {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #503724;
+            margin-bottom: 0.75rem;
+        }
+
+        .benefit-description {
+            font-size: 0.9375rem;
+            color: #503724;
+            opacity: 0.8;
+        }
+
+        /* Feature Showcase */
+        .feature-showcase {
+            padding: 6rem 0;
+        }
+
+        .feature-showcase:nth-child(even) {
+            background: white;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .feature-grid.reverse {
+            direction: rtl;
+        }
+
+        .feature-grid.reverse > * {
+            direction: ltr;
+        }
+
+        .feature-image {
+            width: 100%;
+            height: auto;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 60px rgba(80, 55, 36, 0.12);
+        }
+
+        .feature-content h2 {
+            font-size: 2rem;
+            color: #503724;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .feature-content p {
+            font-size: 1.0625rem;
+            line-height: 1.7;
+            color: #503724;
+            opacity: 0.85;
+        }
+
+        /* Target Audience */
+        .target-audience {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #DED8CD 0%, #EFECE6 100%);
+        }
+
+        .audience-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .audience-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        .audience-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 16px rgba(80, 55, 36, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .audience-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: #EFECE6;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(80, 55, 36, 0.08);
+        }
+
+        .stars {
+            color: #FFB800;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #503724;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: #503724;
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-role {
+            font-size: 0.875rem;
+            color: #8C7467;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 6rem 0;
+            background: #EFECE6;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 16px rgba(80, 55, 36, 0.06);
+            overflow: hidden;
+        }
+
+        details {
+            cursor: pointer;
+        }
+
+        summary {
+            padding: 1.5rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #503724;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: #8C7467;
+            font-weight: 300;
+        }
+
+        details[open] summary::after {
+            content: '−';
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            color: #503724;
+            opacity: 0.85;
+            line-height: 1.7;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #8C7467 0%, #9d8475 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            filter: blur(100px);
+        }
+
+        .final-cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .final-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .final-cta p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .final-price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button-light {
+            background: white;
+            color: #8C7467;
+            display: inline-block;
+            padding: 1.25rem 3rem;
+            border-radius: 1rem;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .cta-button-light:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .hero {
+                padding: 3rem 0;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .cta-button {
+                width: 100%;
+                padding: 1rem;
+            }
+
+            .featured-product,
+            .benefits-section,
+            .feature-showcase,
+            .target-audience,
+            .testimonials,
+            .faq-section,
+            .final-cta {
+                padding: 3rem 0;
+            }
+
+            .product-grid,
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .feature-grid.reverse {
+                direction: ltr;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .product-name,
+            .feature-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .price-tag {
+                font-size: 2rem;
+            }
+
+            .trust-badges {
+                gap: 1rem;
+            }
+
+            .final-cta h2 {
+                font-size: 1.75rem;
+            }
+
+            .final-cta p {
+                font-size: 1rem;
+            }
+
+            .final-price {
+                font-size: 2rem;
+            }
+
+            .cta-button-light {
+                width: 100%;
+                padding: 1rem;
+                font-size: 1.125rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <span class="badge">✨ Designed for ADHD Brains</span>
+                    <h1>Help Your ADHD Student Focus, Organize & Succeed</h1>
+                    <p class="hero-subtitle">Focus Flow is an interactive workbook that teaches middle and high school students with ADHD how to build academic routines, manage distractions, and develop lasting focus habits—without relying on medication alone.</p>
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <span class="checkmark">✓</span>
+                            <span>Proven activities designed for how ADHD brains work</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="checkmark">✓</span>
+                            <span>Build daily routines that stick and reduce homework stress</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="checkmark">✓</span>
+                            <span>Perfect for home or classroom use with immediate results</span>
+                        </div>
+                    </div>
+                    <a href="https://advaice.io" class="cta-button">Get Focus Flow Now →</a>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/studentmind/hero.png" alt="ADHD student using Focus Flow workbook" class="hero-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Product Section -->
+    <section class="featured-product">
+        <div class="container">
+            <div class="product-grid">
+                <div class="product-image-wrapper">
+                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/studentmind/product.png" alt="Focus Flow Workbook" class="product-image">
+                </div>
+                <div class="product-content">
+                    <h2 class="product-name">Focus Flow: Interactive ADHD Workbook</h2>
+                    <div class="price-tag">$23.99</div>
+                    <div class="trust-badges">
+                        <div class="trust-item">
+                            <span class="trust-icon">🔒</span>
+                            <span>Secure Checkout</span>
+                        </div>
+                        <div class="trust-item">
+                            <span class="trust-icon">🛡️</span>
+                            <span>30-Day Guarantee</span>
+                        </div>
+                        <div class="trust-item">
+                            <span class="trust-icon">⚡</span>
+                            <span>Instant Access</span>
+                        </div>
+                    </div>
+                    <div class="benefit-list">
+                        <div class="benefit-item">
+                            <span class="benefit-check">✓</span>
+                            <span><strong>Ages 11-17:</strong> Specifically designed for middle and high school students with ADHD</span>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-check">✓</span>
+                            <span><strong>Research-Based Activities:</strong> Exercises tailored to ADHD brain processing patterns</span>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-check">✓</span>
+                            <span><strong>Complete System:</strong> From managing impulsivity to building repeatable focus routines</span>
+                        </div>
+                    </div>
+                    <a href="https://advaice.io" class="cta-button">Buy Now for $23.99</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Grid -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Focus Flow Works for ADHD Students</h2>
+                <p class="section-subtitle">Designed specifically for how ADHD brains learn and organize information</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-emoji">🎯</div>
+                    <h3 class="benefit-title">Build Focus Systems</h3>
+                    <p class="benefit-description">Learn repeatable strategies to maintain attention during homework and reduce procrastination patterns.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-emoji">📅</div>
+                    <h3 class="benefit-title">Master Organization</h3>
+                    <p class="benefit-description">Create daily academic routines that actually stick, with visual planning tools designed for ADHD minds.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-emoji">🧠</div>
+                    <h3 class="benefit-title">Manage Impulsivity</h3>
+                    <p class="benefit-description">Practice activities that help control impulsive behaviors and improve decision-making in academic settings.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-emoji">🚀</div>
+                    <h3 class="benefit-title">Gain Independence</h3>
+                    <p class="benefit-description">Develop self-management skills that reduce reliance on constant parental supervision and reminders.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Showcase 1 -->
+    <section class="feature-showcase">
+        <div class="container">
+            <div class="feature-grid">
+                <div class="feature-image-wrapper">
+                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/studentmind/feature1.png" alt="Interactive workbook activities" class="feature-image">
+                </div>
+                <div class="feature-content">
+                    <h2>Interactive Activities That Make Sense</h2>
+                    <p>Unlike generic planners, Focus Flow uses scientifically-backed activities designed specifically for ADHD brains. Each exercise teaches practical skills through hands-on practice—from breaking down assignments into manageable chunks to creating personalized distraction management plans. Students engage with the material actively, making learning stick better than passive reading.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Showcase 2 -->
+    <section class="feature-showcase">
+        <div class="container">
+            <div class="feature-grid reverse">
+                <div class="feature-image-wrapper">
+                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/studentmind/feature2.png" alt="Student succeeding with Focus Flow" class="feature-image">
+                </div>
+                <div class="feature-content">
+                    <h2>See Real Progress in Weeks, Not Months</h2>
+                    <p>Parents and educators report noticeable improvements in homework completion rates, reduced morning chaos, and better assignment tracking within just 2-3 weeks of consistent use. Focus Flow's structured approach provides immediate tools students can implement today, building confidence and competence simultaneously. The workbook grows with your student, offering increasingly sophisticated strategies as they master foundational skills.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience -->
+    <section class="target-audience">
+        <div class="container">
+            <div class="audience-content">
+                <h2 class="section-title">Who Is Focus Flow Perfect For?</h2>
+                <div class="audience-list">
+                    <div class="audience-item">
+                        <span class="audience-icon">👨‍👩‍👧</span>
+                        <div>
+                            <strong>Parents of ADHD Students:</strong> Seeking at-home support tools to help their child develop independence and reduce daily homework battles.
+                        </div>
+                    </div>
+                    <div class="audience-item">
+                        <span class="audience-icon">👩‍🏫</span>
+                        <div>
+                            <strong>Educators & School Counselors:</strong> Looking for classroom-friendly resources to support students with ADHD without adding to teacher workload.
+                        </div>
+                    </div>
+                    <div class="audience-item">
+                        <span class="audience-icon">🎓</span>
+                        <div>
+                            <strong>Students Ages 11-17:</strong> Middle and high schoolers diagnosed with ADHD who want to take control of their academic life and reduce stress.
+                        </div>
+                    </div>
+                    <div class="audience-item">
+                        <span class="audience-icon">💼</span>
+                        <div>
+                            <strong>Tutors & Learning Specialists:</strong> Professional educators seeking evidence-based tools to complement their ADHD student support programs.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What Parents & Educators Are Saying</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Focus Flow completely changed our mornings. My 13-year-old son with ADHD now packs his own backpack and tracks his assignments without me nagging. The workbook made organization finally click for him!"</p>
+                    <div class="testimonial-author">Jennifer Martinez</div>
+                    <div class="testimonial-role">Parent of 7th Grader</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"As a special education teacher, I've tried countless resources. Focus Flow is the first workbook my ADHD students actually want to use. The activities are engaging and I see real skill development in just weeks."</p>
+                    <div class="testimonial-author">Marcus Thompson</div>
+                    <div class="testimonial-role">Special Education Teacher</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"My daughter went from failing half her classes to making honor roll. Focus Flow taught her how to break down projects and manage her time. It's been life-changing for our entire family."</p>
+                    <div class="testimonial-author">Sarah Chen</div>
+                    <div class="testimonial-role">Parent of High School Sophomore</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <details>
+                        <summary>Is this workbook only for students officially diagnosed with ADHD?</summary>
+                        <div class="faq-answer">
+                            While Focus Flow is specifically designed for ADHD brains, any student who struggles with organization, focus, or impulsivity can benefit from the activities. The strategies work for diagnosed ADHD students as well as those with executive function challenges who haven't received a formal diagnosis.
+                        </div>
+                    </details>
+                </div>
+                <div class="faq-item">
+                    <details>
+                        <summary>How long does it take to complete the workbook?</summary>
+                        <div class="faq-answer">
+                            Focus Flow is designed for flexible use over 8-12 weeks, with activities that take 10-20 minutes each. Students can work at their own pace—some complete sections faster when building momentum, while others take more time to practice and master each skill. The goal is sustainable habit formation, not rushed completion.
+                        </div>
+                    </details>
+                </div>
+                <div class="faq-item">
+                    <details>
+                        <summary>Can parents work through this with their child or is it for independent use?</summary>
+                        <div class="faq-answer">
+                            Both! Focus Flow includes guidance for parents and educators on how to support students, but the workbook is designed to progressively build independence. Many families start with parent involvement for the first few activities, then transition to check-ins as students gain confidence and skills.
+                        </div>
+                    </details>
+                </div>
+                <div class="faq-item">
+                    <details>
+                        <summary>What if my student doesn't like traditional workbooks or worksheets?</summary>
+                        <div class="faq-answer">
+                            Focus Flow is intentionally different from typical worksheets. It uses interactive elements, visual planning tools, gamified tracking, and hands-on activities that engage ADHD students who normally resist traditional paper-based work. The design is colorful, modern, and created with ADHD engagement in mind.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <div class="final-cta-content">
+                <h2>Give Your ADHD Student the Tools to Succeed</h2>
+                <p>Join hundreds of families and educators who've helped their ADHD students build focus, organization, and confidence with Focus Flow.</p>
+                <div class="final-price">$23.99</div>
+                <a href="https://advaice.io" class="cta-button-light">Get Instant Access Now</a>
+                <p style="margin-top: 1.5rem; font-size: 0.9375rem; opacity: 0.9;">✓ Instant digital download  ✓ 30-day money-back guarantee  ✓ Works on all devices</p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
